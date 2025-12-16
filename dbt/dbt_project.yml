@@ -1,0 +1,69 @@
+name: 'apzu_etl'
+version: '1.0.0'
+config-version: 2
+
+profile: 'apzu_etl'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  key_prefix: 10
+  country: "malawi"
+
+models:
+  apzu_etl:
+    staging:
+      +materialized: view
+      +schema: staging
+      openmrs:
+        +tags: ['openmrs', 'source']
+    intermediate:
+      +materialized: ephemeral
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: warehouse
+      art:
+        +tags: ['art', 'hiv']
+      eid:
+        +tags: ['eid', 'pediatric']
+      ncd:
+        +tags: ['ncd', 'chronic']
+      pdc:
+        +tags: ['pdc', 'pediatric']
+      poc:
+        +tags: ['poc', 'clinical']
+      tb:
+        +tags: ['tb']
+      nutrition:
+        +tags: ['nutrition']
+      mental_health:
+        +tags: ['mental_health']
+    derived:
+      +materialized: table
+      +schema: derived
+      +tags: ['derived', 'analytics']
+
+seeds:
+  apzu_etl:
+    +schema: reference
+    age_groups:
+      +column_types:
+        sort_value: integer
+        age_group: varchar(50)
+        gender: varchar(10)
+        gender_full: varchar(10)
+
+tests:
+  apzu_etl:
+    +severity: warn

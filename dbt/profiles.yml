@@ -1,0 +1,37 @@
+apzu_etl:
+  target: upper_neno
+  outputs:
+    upper_neno:
+      type: mysql
+      server: "{{ env_var('UPPER_NENO_REPORTING_HOST') }}"
+      port: "{{ env_var('UPPER_NENO_REPORTING_PORT', '3306') | int }}"
+      database: "{{ env_var('UPPER_NENO_REPORTING_DB') }}"
+      schema: "{{ env_var('UPPER_NENO_REPORTING_DB') }}"
+      username: "{{ env_var('UPPER_NENO_REPORTING_USER') }}"
+      password: "{{ env_var('UPPER_NENO_REPORTING_PASSWORD') }}"
+      charset: utf8mb4
+      ssl_disabled: true
+      threads: 4
+
+    lower_neno:
+      type: mysql
+      server: "{{ env_var('LOWER_NENO_REPORTING_HOST') }}"
+      port: "{{ env_var('LOWER_NENO_REPORTING_PORT', '3306') | int }}"
+      database: "{{ env_var('LOWER_NENO_REPORTING_DB') }}"
+      schema: "{{ env_var('LOWER_NENO_REPORTING_DB') }}"
+      username: "{{ env_var('LOWER_NENO_REPORTING_USER') }}"
+      password: "{{ env_var('LOWER_NENO_REPORTING_PASSWORD') }}"
+      charset: utf8mb4
+      ssl_disabled: true
+      threads: 4
+
+    consolidated:
+      type: sqlserver
+      driver: "ODBC Driver 17 for SQL Server"
+      server: "{{ env_var('CONSOLIDATED_REPORTING_HOST') }}"
+      port: "{{ env_var('CONSOLIDATED_REPORTING_PORT', '1433') | int }}"
+      database: "{{ env_var('CONSOLIDATED_REPORTING_DB') }}"
+      schema: dbo
+      user: "{{ env_var('CONSOLIDATED_REPORTING_USER') }}"
+      password: "{{ env_var('CONSOLIDATED_REPORTING_PASSWORD') }}"
+      threads: 4

@@ -1,0 +1,21 @@
+"""Airflow configuration module for APZU ETL."""
+
+from airflow.config.connections import (
+    UPPER_NENO_OPENMRS,
+    LOWER_NENO_OPENMRS,
+    UPPER_NENO_REPORTING,
+    LOWER_NENO_REPORTING,
+    CONSOLIDATED_REPORTING,
+    KEY_PREFIXES,
+    ALL_CONNECTIONS,
+)
+
+__all__ = [
+    "UPPER_NENO_OPENMRS",
+    "LOWER_NENO_OPENMRS",
+    "UPPER_NENO_REPORTING",
+    "LOWER_NENO_REPORTING",
+    "CONSOLIDATED_REPORTING",
+    "KEY_PREFIXES",
+    "ALL_CONNECTIONS",
+]
