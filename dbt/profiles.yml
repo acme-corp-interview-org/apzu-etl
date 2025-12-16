@@ -1,0 +1,41 @@
+# dbt profiles configuration for APZU ETL
+# This file should be copied to ~/.dbt/profiles.yml and configured with actual credentials
+
+apzu_etl:
+  target: dev
+  outputs:
+    dev:
+      type: mysql
+      server: "{{ env_var('WAREHOUSE_DB_HOST', 'localhost') }}"
+      port: "{{ env_var('WAREHOUSE_DB_PORT', '3306') | int }}"
+      database: "{{ env_var('WAREHOUSE_DB_NAME', 'openmrs_warehouse') }}"
+      schema: warehouse
+      username: "{{ env_var('WAREHOUSE_DB_USER', 'root') }}"
+      password: "{{ env_var('WAREHOUSE_DB_PASSWORD', '') }}"
+      
+    upper_neno:
+      type: mysql
+      server: "{{ env_var('UPPER_NENO_DB_HOST', 'localhost') }}"
+      port: "{{ env_var('UPPER_NENO_DB_PORT', '3306') | int }}"
+      database: "{{ env_var('UPPER_NENO_DB_NAME', 'neno_reporting') }}"
+      schema: warehouse
+      username: "{{ env_var('UPPER_NENO_DB_USER', 'root') }}"
+      password: "{{ env_var('UPPER_NENO_DB_PASSWORD', '') }}"
+      
+    lower_neno:
+      type: mysql
+      server: "{{ env_var('LOWER_NENO_DB_HOST', 'localhost') }}"
+      port: "{{ env_var('LOWER_NENO_DB_PORT', '3306') | int }}"
+      database: "{{ env_var('LOWER_NENO_DB_NAME', 'lisungwi_reporting') }}"
+      schema: warehouse
+      username: "{{ env_var('LOWER_NENO_DB_USER', 'root') }}"
+      password: "{{ env_var('LOWER_NENO_DB_PASSWORD', '') }}"
+      
+    prod:
+      type: mysql
+      server: "{{ env_var('PROD_WAREHOUSE_DB_HOST') }}"
+      port: "{{ env_var('PROD_WAREHOUSE_DB_PORT', '3306') | int }}"
+      database: "{{ env_var('PROD_WAREHOUSE_DB_NAME') }}"
+      schema: warehouse
+      username: "{{ env_var('PROD_WAREHOUSE_DB_USER') }}"
+      password: "{{ env_var('PROD_WAREHOUSE_DB_PASSWORD') }}"

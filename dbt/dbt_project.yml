@@ -1,0 +1,40 @@
+name: 'apzu_etl'
+version: '1.0.0'
+config-version: 2
+
+profile: 'apzu_etl'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  key_prefix: 10
+  source_database: "{{ env_var('OPENMRS_DATABASE', 'openmrs') }}"
+  warehouse_database: "{{ env_var('WAREHOUSE_DATABASE', 'openmrs_warehouse') }}"
+
+models:
+  apzu_etl:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: warehouse
+    reporting:
+      +materialized: table
+      +schema: reporting
+
+seeds:
+  apzu_etl:
+    +schema: seeds

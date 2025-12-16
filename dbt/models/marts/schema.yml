@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: mw_patient
+    description: "Patient demographics table - core patient information"
+    columns:
+      - name: patient_id
+        description: "Unique patient identifier (prefixed with key_prefix)"
+        tests:
+          - unique
+          - not_null
+      - name: identifier
+        description: "Primary patient identifier (ARV Number or HCC Number)"
+      - name: first_name
+        description: "Patient's first name"
+      - name: last_name
+        description: "Patient's last name"
+      - name: gender
+        description: "Patient's gender (M/F)"
+        tests:
+          - accepted_values:
+              values: ['M', 'F']
+      - name: birthdate
+        description: "Patient's date of birth"
+      - name: village
+        description: "Patient's village of residence"
+
+  - name: mw_art_followup
+    description: "ART follow-up visits - clinical data from ART follow-up encounters"
+    columns:
+      - name: art_followup_visit_id
+        description: "Unique visit identifier"
+        tests:
+          - unique
+          - not_null
+      - name: patient_id
+        description: "Reference to mw_patient"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('mw_patient')
+              field: patient_id
+      - name: visit_date
+        description: "Date of the follow-up visit"
+        tests:
+          - not_null
+      - name: location
+        description: "Health facility where visit occurred"
+      - name: next_appointment_date
+        description: "Scheduled next appointment date"
+      - name: art_regimen
+        description: "Current ART regimen code"
+      - name: height
+        description: "Patient height in cm"
+      - name: weight
+        description: "Patient weight in kg"
+
+  - name: mw_art_initial
+    description: "ART initial visits - baseline assessment data"
+    columns:
+      - name: art_initial_visit_id
+        description: "Unique visit identifier"
+        tests:
+          - unique
+          - not_null
+      - name: patient_id
+        description: "Reference to mw_patient"
+        tests:
+          - not_null
+      - name: visit_date
+        description: "Date of the initial visit"
+        tests:
+          - not_null
+      - name: who_stage
+        description: "WHO clinical stage at ART initiation"
+      - name: cd4_count
+        description: "CD4 count at ART initiation"
+
+  - name: mw_art_register
+    description: "ART program enrollment register"
+    columns:
+      - name: art_register_id
+        description: "Unique register entry identifier"
+        tests:
+          - unique
+          - not_null
+      - name: patient_id
+        description: "Reference to mw_patient"
+        tests:
+          - not_null
+      - name: arv_number
+        description: "ARV program number"
+      - name: art_start_date
+        description: "Date of ART initiation"

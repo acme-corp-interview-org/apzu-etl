@@ -1,0 +1,78 @@
+version: 2
+
+sources:
+  - name: openmrs
+    description: "OpenMRS source database containing clinical data"
+    database: "{{ var('source_database') }}"
+    schema: public
+    tables:
+      - name: patient
+        description: "Patient demographics from OpenMRS"
+      - name: person
+        description: "Person records from OpenMRS"
+      - name: person_name
+        description: "Person name records"
+      - name: person_address
+        description: "Person address records"
+      - name: patient_identifier
+        description: "Patient identifiers (ARV numbers, HCC numbers, etc.)"
+      - name: patient_identifier_type
+        description: "Patient identifier type definitions"
+      - name: encounter
+        description: "Clinical encounters"
+      - name: encounter_type
+        description: "Encounter type definitions"
+      - name: obs
+        description: "Clinical observations (EAV model)"
+      - name: concept
+        description: "Concept dictionary"
+      - name: concept_name
+        description: "Concept names"
+      - name: location
+        description: "Health facility locations"
+      - name: visit
+        description: "Patient visits"
+      - name: visit_type
+        description: "Visit type definitions"
+      - name: patient_program
+        description: "Program enrollments"
+      - name: patient_state
+        description: "Program states"
+      - name: program
+        description: "Program definitions"
+      - name: program_workflow_state
+        description: "Program workflow state definitions"
+      - name: encounter_provider
+        description: "Encounter provider assignments"
+      - name: provider
+        description: "Healthcare providers"
+      - name: users
+        description: "System users"
+      - name: relationship
+        description: "Patient relationships"
+      - name: relationship_type
+        description: "Relationship type definitions"
+      - name: drug
+        description: "Drug definitions"
+      - name: drug_order
+        description: "Drug orders"
+      - name: orders
+        description: "Clinical orders"
+
+  - name: warehouse
+    description: "Data warehouse tables"
+    database: "{{ var('warehouse_database') }}"
+    schema: warehouse
+    tables:
+      - name: omrs_patient
+        description: "Staged patient data"
+      - name: omrs_encounter
+        description: "Staged encounter data"
+      - name: omrs_obs
+        description: "Staged observation data"
+      - name: omrs_patient_identifier
+        description: "Staged patient identifiers"
+      - name: omrs_program_enrollment
+        description: "Staged program enrollments"
+      - name: omrs_program_state
+        description: "Staged program states"
