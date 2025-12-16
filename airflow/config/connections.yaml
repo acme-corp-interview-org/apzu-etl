@@ -1,0 +1,51 @@
+connections:
+  upper_neno_openmrs:
+    conn_type: mysql
+    description: Upper Neno OpenMRS source database
+    host: ${UPPER_NENO_OPENMRS_HOST}
+    port: ${UPPER_NENO_OPENMRS_PORT}
+    schema: ${UPPER_NENO_OPENMRS_DATABASE}
+    login: ${UPPER_NENO_OPENMRS_USER}
+    password: ${UPPER_NENO_OPENMRS_PASSWORD}
+
+  lower_neno_openmrs:
+    conn_type: mysql
+    description: Lower Neno OpenMRS source database
+    host: ${LOWER_NENO_OPENMRS_HOST}
+    port: ${LOWER_NENO_OPENMRS_PORT}
+    schema: ${LOWER_NENO_OPENMRS_DATABASE}
+    login: ${LOWER_NENO_OPENMRS_USER}
+    password: ${LOWER_NENO_OPENMRS_PASSWORD}
+
+  upper_neno_reporting:
+    conn_type: mysql
+    description: Upper Neno MySQL reporting/warehouse database
+    host: ${UPPER_NENO_REPORTING_HOST}
+    port: ${UPPER_NENO_REPORTING_PORT}
+    schema: ${UPPER_NENO_REPORTING_DATABASE}
+    login: ${UPPER_NENO_REPORTING_USER}
+    password: ${UPPER_NENO_REPORTING_PASSWORD}
+
+  lower_neno_reporting:
+    conn_type: mysql
+    description: Lower Neno MySQL reporting/warehouse database
+    host: ${LOWER_NENO_REPORTING_HOST}
+    port: ${LOWER_NENO_REPORTING_PORT}
+    schema: ${LOWER_NENO_REPORTING_DATABASE}
+    login: ${LOWER_NENO_REPORTING_USER}
+    password: ${LOWER_NENO_REPORTING_PASSWORD}
+
+  consolidated_reporting:
+    conn_type: mssql
+    description: Consolidated SQL Server reporting database
+    host: ${CONSOLIDATED_REPORTING_HOST}
+    port: ${CONSOLIDATED_REPORTING_PORT}
+    schema: ${CONSOLIDATED_REPORTING_DATABASE}
+    login: ${CONSOLIDATED_REPORTING_USER}
+    password: ${CONSOLIDATED_REPORTING_PASSWORD}
+
+  spark_default:
+    conn_type: spark
+    description: Default Spark connection
+    host: spark://localhost
+    port: 7077

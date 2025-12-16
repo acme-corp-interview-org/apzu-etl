@@ -1,0 +1,172 @@
+version: '3.8'
+
+x-airflow-common:
+  &airflow-common
+  build:
+    context: ..
+    dockerfile: docker/airflow/Dockerfile
+  environment:
+    &airflow-common-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__FERNET_KEY: ''
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__API__AUTH_BACKENDS: 'airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session'
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
+    # Database connections - configure these with your actual values
+    UPPER_NENO_OPENMRS_HOST: ${UPPER_NENO_OPENMRS_HOST:-localhost}
+    UPPER_NENO_OPENMRS_PORT: ${UPPER_NENO_OPENMRS_PORT:-3306}
+    UPPER_NENO_OPENMRS_DATABASE: ${UPPER_NENO_OPENMRS_DATABASE:-openmrs}
+    UPPER_NENO_OPENMRS_USER: ${UPPER_NENO_OPENMRS_USER:-openmrs}
+    UPPER_NENO_OPENMRS_PASSWORD: ${UPPER_NENO_OPENMRS_PASSWORD:-openmrs}
+    LOWER_NENO_OPENMRS_HOST: ${LOWER_NENO_OPENMRS_HOST:-localhost}
+    LOWER_NENO_OPENMRS_PORT: ${LOWER_NENO_OPENMRS_PORT:-3306}
+    LOWER_NENO_OPENMRS_DATABASE: ${LOWER_NENO_OPENMRS_DATABASE:-openmrs}
+    LOWER_NENO_OPENMRS_USER: ${LOWER_NENO_OPENMRS_USER:-openmrs}
+    LOWER_NENO_OPENMRS_PASSWORD: ${LOWER_NENO_OPENMRS_PASSWORD:-openmrs}
+    UPPER_NENO_REPORTING_HOST: ${UPPER_NENO_REPORTING_HOST:-localhost}
+    UPPER_NENO_REPORTING_PORT: ${UPPER_NENO_REPORTING_PORT:-3306}
+    UPPER_NENO_REPORTING_DATABASE: ${UPPER_NENO_REPORTING_DATABASE:-warehouse}
+    UPPER_NENO_REPORTING_USER: ${UPPER_NENO_REPORTING_USER:-warehouse}
+    UPPER_NENO_REPORTING_PASSWORD: ${UPPER_NENO_REPORTING_PASSWORD:-warehouse}
+    LOWER_NENO_REPORTING_HOST: ${LOWER_NENO_REPORTING_HOST:-localhost}
+    LOWER_NENO_REPORTING_PORT: ${LOWER_NENO_REPORTING_PORT:-3306}
+    LOWER_NENO_REPORTING_DATABASE: ${LOWER_NENO_REPORTING_DATABASE:-warehouse}
+    LOWER_NENO_REPORTING_USER: ${LOWER_NENO_REPORTING_USER:-warehouse}
+    LOWER_NENO_REPORTING_PASSWORD: ${LOWER_NENO_REPORTING_PASSWORD:-warehouse}
+    CONSOLIDATED_REPORTING_HOST: ${CONSOLIDATED_REPORTING_HOST:-localhost}
+    CONSOLIDATED_REPORTING_PORT: ${CONSOLIDATED_REPORTING_PORT:-1433}
+    CONSOLIDATED_REPORTING_DATABASE: ${CONSOLIDATED_REPORTING_DATABASE:-warehouse}
+    CONSOLIDATED_REPORTING_USER: ${CONSOLIDATED_REPORTING_USER:-sa}
+    CONSOLIDATED_REPORTING_PASSWORD: ${CONSOLIDATED_REPORTING_PASSWORD:-password}
+  volumes:
+    - ../airflow/dags:/opt/airflow/dags
+    - ../airflow/logs:/opt/airflow/logs
+    - ../airflow/config:/opt/airflow/config
+    - ../airflow/plugins:/opt/airflow/plugins
+    - ../dbt:/opt/dbt
+  user: "${AIRFLOW_UID:-50000}:0"
+  depends_on:
+    &airflow-common-depends-on
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres-db-volume:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: always
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8974/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-triggerer:
+    <<: *airflow-common
+    command: triggerer
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type TriggererJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        mkdir -p /sources/logs /sources/dags /sources/plugins
+        chown -R "${AIRFLOW_UID}:0" /sources/{logs,dags,plugins}
+        exec /entrypoint airflow version
+    environment:
+      <<: *airflow-common-env
+      _AIRFLOW_DB_MIGRATE: 'true'
+      _AIRFLOW_WWW_USER_CREATE: 'true'
+      _AIRFLOW_WWW_USER_USERNAME: ${_AIRFLOW_WWW_USER_USERNAME:-airflow}
+      _AIRFLOW_WWW_USER_PASSWORD: ${_AIRFLOW_WWW_USER_PASSWORD:-airflow}
+    user: "0:0"
+    volumes:
+      - ../airflow:/sources
+
+  spark-master:
+    build:
+      context: ..
+      dockerfile: docker/spark/Dockerfile
+    environment:
+      - SPARK_MODE=master
+      - SPARK_RPC_AUTHENTICATION_ENABLED=no
+      - SPARK_RPC_ENCRYPTION_ENABLED=no
+      - SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED=no
+      - SPARK_SSL_ENABLED=no
+    ports:
+      - "7077:7077"
+      - "8081:8080"
+    volumes:
+      - ../spark/jobs:/opt/spark/jobs
+
+  spark-worker:
+    build:
+      context: ..
+      dockerfile: docker/spark/Dockerfile
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+      - SPARK_WORKER_MEMORY=2G
+      - SPARK_WORKER_CORES=2
+      - SPARK_RPC_AUTHENTICATION_ENABLED=no
+      - SPARK_RPC_ENCRYPTION_ENABLED=no
+      - SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED=no
+      - SPARK_SSL_ENABLED=no
+    depends_on:
+      - spark-master
+    volumes:
+      - ../spark/jobs:/opt/spark/jobs
+
+volumes:
+  postgres-db-volume:

@@ -1,0 +1,129 @@
+version: 2
+
+sources:
+  - name: openmrs
+    description: OpenMRS source tables loaded from the operational database
+    schema: "{{ var('schema', target.schema) }}"
+    tables:
+      - name: omrs_patient
+        description: Patient demographics from OpenMRS
+        columns:
+          - name: patient_id
+            description: Primary key for patient
+            tests:
+              - unique
+              - not_null
+          - name: gender
+            description: Patient gender (M/F)
+          - name: birthdate
+            description: Patient date of birth
+          - name: uuid
+            description: OpenMRS UUID for the patient
+
+      - name: omrs_encounter
+        description: Clinical encounters from OpenMRS
+        columns:
+          - name: encounter_id
+            description: Primary key for encounter
+            tests:
+              - unique
+              - not_null
+          - name: patient_id
+            description: Foreign key to patient
+          - name: encounter_type
+            description: Type of clinical encounter
+          - name: encounter_datetime
+            description: Date and time of encounter
+          - name: location
+            description: Location where encounter occurred
+
+      - name: omrs_obs
+        description: Clinical observations from OpenMRS
+        columns:
+          - name: obs_id
+            description: Primary key for observation
+            tests:
+              - unique
+              - not_null
+          - name: person_id
+            description: Foreign key to patient
+          - name: concept
+            description: Concept name for the observation
+          - name: value_coded
+            description: Coded value for the observation
+          - name: value_numeric
+            description: Numeric value for the observation
+          - name: value_text
+            description: Text value for the observation
+          - name: value_datetime
+            description: Datetime value for the observation
+
+      - name: omrs_patient_identifier
+        description: Patient identifiers from OpenMRS
+        columns:
+          - name: patient_id
+            description: Foreign key to patient
+          - name: identifier
+            description: The identifier value
+          - name: type
+            description: Type of identifier (ARV Number, HCC Number, etc.)
+          - name: location
+            description: Location associated with identifier
+
+      - name: omrs_program_enrollment
+        description: Program enrollments from OpenMRS
+        columns:
+          - name: patient_id
+            description: Foreign key to patient
+          - name: program
+            description: Program name
+          - name: date_enrolled
+            description: Date of enrollment
+          - name: date_completed
+            description: Date of completion
+          - name: location
+            description: Location of enrollment
+
+      - name: omrs_program_state
+        description: Program states from OpenMRS
+        columns:
+          - name: patient_id
+            description: Foreign key to patient
+          - name: program
+            description: Program name
+          - name: state
+            description: Current state in the program
+          - name: start_date
+            description: Start date of the state
+          - name: end_date
+            description: End date of the state
+          - name: location
+            description: Location of the state
+
+      - name: omrs_relationship
+        description: Patient relationships from OpenMRS
+        columns:
+          - name: relationship_id
+            description: Primary key for relationship
+          - name: patient_id
+            description: Foreign key to patient
+          - name: related_person
+            description: Related person name
+          - name: relationship_type
+            description: Type of relationship
+
+      - name: omrs_visit
+        description: Patient visits from OpenMRS
+        columns:
+          - name: visit_id
+            description: Primary key for visit
+          - name: patient_id
+            description: Foreign key to patient
+          - name: visit_type
+            description: Type of visit
+          - name: date_started
+            description: Start date of visit
+          - name: date_stopped
+            description: End date of visit
+          - name: location
+            description: Location of visit

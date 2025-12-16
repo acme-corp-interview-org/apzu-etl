@@ -1,0 +1,40 @@
+name: 'apzu_etl'
+version: '1.0.0'
+config-version: 2
+
+profile: 'apzu_etl'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  key_prefix: 10
+  region: "upper_neno"
+
+models:
+  apzu_etl:
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ["staging"]
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+      +tags: ["intermediate"]
+    marts:
+      +materialized: table
+      +schema: marts
+      +tags: ["marts"]
+      clinical:
+        +tags: ["clinical"]
+      reporting:
+        +tags: ["reporting", "derived"]
