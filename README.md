@@ -163,3 +163,5 @@ Link your shared.xml to the shared file used by the project:
 * Create a new shared.xml that is a symbolic link to "jobs/pentaho/shared-connections.xml" in this project.
 
 * Test it out by trying to run a job in the pih-pentaho/jobs folder (eg. load-from-openmrs.kjb)
+
+<!-- Dummy change for verification PR -->
