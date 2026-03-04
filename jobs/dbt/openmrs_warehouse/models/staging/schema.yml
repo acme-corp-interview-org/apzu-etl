@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_openmrs__patient
+    description: "Raw patient demographics from OpenMRS patient and person tables"
+
+  - name: stg_openmrs__person_address
+    description: "Preferred address for each person (one per person)"
+
+  - name: stg_openmrs__person_attributes
+    description: "Person attributes pivoted by type (one attribute per type per person)"
+
+  - name: stg_openmrs__preferred_identifier
+    description: "Preferred patient identifier (one per patient)"
+
+  - name: stg_openmrs__person_name
+    description: "Preferred person name (one per person)"
+
+  - name: stg_openmrs__patient_identifier
+    description: "All non-voided patient identifiers"
+
+  - name: stg_openmrs__encounter
+    description: "All non-voided encounters with age calculations"
+
+  - name: stg_openmrs__encounter_provider
+    description: "All encounter-provider associations"
+
+  - name: stg_openmrs__visit
+    description: "All non-voided visits"
+
+  - name: stg_openmrs__obs
+    description: "All non-voided observations with age calculations"
+
+  - name: stg_openmrs__obs_group
+    description: "All obs that serve as obs groups"
+
+  - name: stg_openmrs__program_enrollment
+    description: "All patient program enrollments (non-null enrollment dates)"
+
+  - name: stg_openmrs__program_state
+    description: "All patient states within program enrollments"
+
+  - name: stg_openmrs__relationship_a
+    description: "Relationships where the patient is person_a"
+
+  - name: stg_openmrs__relationship_b
+    description: "Relationships where the patient is person_b"

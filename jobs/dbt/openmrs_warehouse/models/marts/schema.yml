@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: omrs_patient
+    description: "Flattened patient table with demographics, address, attributes, and identifiers"
+    columns:
+      - name: patient_id
+        description: "Primary key from OpenMRS person table"
+      - name: patient_uuid
+        description: "UUID from OpenMRS person table"
+
+  - name: omrs_patient_identifier
+    description: "All patient identifiers with resolved type and location names"
+    columns:
+      - name: patient_identifier_id
+        description: "Primary key from OpenMRS patient_identifier table"
+      - name: uuid
+        description: "UUID from OpenMRS patient_identifier table"
+
+  - name: omrs_encounter_provider
+    description: "Encounter-provider associations with resolved provider names"
+    columns:
+      - name: encounter_provider_id
+        description: "Primary key"
+      - name: encounter_uuid
+        description: "UUID of the associated encounter"
+
+  - name: omrs_encounter
+    description: "Encounters with resolved type, form, location, and provider information"
+    columns:
+      - name: encounter_id
+        description: "Primary key from OpenMRS encounter table"
+      - name: uuid
+        description: "UUID from OpenMRS encounter table"
+
+  - name: omrs_visit
+    description: "Visits with resolved type and location names"
+    columns:
+      - name: visit_id
+        description: "Primary key from OpenMRS visit table"
+      - name: uuid
+        description: "UUID from OpenMRS visit table"
+
+  - name: omrs_obs
+    description: "Observations with resolved concept, encounter type, form, and location names"
+    columns:
+      - name: obs_id
+        description: "Primary key from OpenMRS obs table"
+      - name: uuid
+        description: "UUID from OpenMRS obs table"
+
+  - name: omrs_obs_group
+    description: "Obs groups with resolved concept, encounter type, and location names"
+    columns:
+      - name: obs_group_id
+        description: "Primary key (obs_id of the group obs)"
+      - name: uuid
+        description: "UUID from OpenMRS obs table"
+
+  - name: omrs_program_enrollment
+    description: "Program enrollments with resolved program, outcome, and location names"
+    columns:
+      - name: program_enrollment_id
+        description: "Primary key from patient_program table"
+      - name: uuid
+        description: "UUID from patient_program table"
+
+  - name: omrs_program_state
+    description: "Program states with resolved program, workflow, state, and location names"
+    columns:
+      - name: program_state_id
+        description: "Primary key from patient_state table"
+      - name: uuid
+        description: "UUID from patient_state table"
+
+  - name: omrs_relationship
+    description: "Patient relationships (both person_a and person_b) with resolved related person names"
+    columns:
+      - name: relationship_id
+        description: "Primary key from OpenMRS relationship table"
+      - name: uuid
+        description: "UUID from OpenMRS relationship table"

@@ -1,0 +1,66 @@
+version: 2
+
+sources:
+  - name: openmrs
+    description: "OpenMRS source database containing clinical and patient data"
+    database: "{{ env_var('OPENMRS_DB_NAME', 'openmrs') }}"
+    schema: "{{ env_var('OPENMRS_DB_NAME', 'openmrs') }}"
+    tables:
+      - name: patient
+        description: "Patient records"
+      - name: person
+        description: "Person demographics"
+      - name: person_name
+        description: "Person name records"
+      - name: person_address
+        description: "Person address records"
+      - name: person_attribute
+        description: "Person attribute values"
+      - name: person_attribute_type
+        description: "Person attribute type definitions"
+      - name: patient_identifier
+        description: "Patient identifier records"
+      - name: patient_identifier_type
+        description: "Patient identifier type definitions"
+      - name: encounter
+        description: "Clinical encounter records"
+      - name: encounter_provider
+        description: "Encounter-provider associations"
+      - name: encounter_type
+        description: "Encounter type definitions"
+      - name: encounter_role
+        description: "Encounter role definitions"
+      - name: provider
+        description: "Provider records"
+      - name: visit
+        description: "Visit records"
+      - name: visit_type
+        description: "Visit type definitions"
+      - name: obs
+        description: "Observation records"
+      - name: concept
+        description: "Concept dictionary"
+      - name: concept_name
+        description: "Concept name records"
+      - name: drug
+        description: "Drug records"
+      - name: form
+        description: "Form definitions"
+      - name: location
+        description: "Location records"
+      - name: users
+        description: "User accounts"
+      - name: patient_program
+        description: "Patient program enrollment records"
+      - name: patient_state
+        description: "Patient state records within programs"
+      - name: program
+        description: "Program definitions"
+      - name: program_workflow
+        description: "Program workflow definitions"
+      - name: program_workflow_state
+        description: "Program workflow state definitions"
+      - name: relationship
+        description: "Relationship records between persons"
+      - name: relationship_type
+        description: "Relationship type definitions"
