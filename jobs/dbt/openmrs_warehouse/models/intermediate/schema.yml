@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: lookup_concept
+    description: "Maps concept_id to preferred concept name"
+    columns:
+      - name: source_key
+        description: "The concept_id from the OpenMRS concept table"
+      - name: target_value
+        description: "The preferred concept name"
+
+  - name: lookup_drug
+    description: "Maps drug_id to drug name"
+    columns:
+      - name: source_key
+        description: "The drug_id from the OpenMRS drug table"
+      - name: target_value
+        description: "The drug name"
+
+  - name: lookup_location
+    description: "Maps location_id to location name"
+    columns:
+      - name: source_key
+        description: "The location_id from the OpenMRS location table"
+      - name: target_value
+        description: "The location name"
+
+  - name: lookup_identifier_type
+    description: "Maps patient_identifier_type_id to identifier type name"
+    columns:
+      - name: source_key
+        description: "The patient_identifier_type_id"
+      - name: target_value
+        description: "The identifier type name"
+
+  - name: lookup_encounter_type
+    description: "Maps encounter_type_id to encounter type name"
+    columns:
+      - name: source_key
+        description: "The encounter_type_id"
+      - name: target_value
+        description: "The encounter type name"
+
+  - name: lookup_form
+    description: "Maps form_id to form name"
+    columns:
+      - name: source_key
+        description: "The form_id"
+      - name: target_value
+        description: "The form name"
+
+  - name: lookup_user
+    description: "Maps user_id to username"
+    columns:
+      - name: source_key
+        description: "The user_id"
+      - name: target_value
+        description: "The username or system_id"
+
+  - name: lookup_person_name
+    description: "Maps person uuid to preferred name components"
+    columns:
+      - name: uuid
+        description: "The person UUID"
+      - name: first_name
+        description: "Given name"
+      - name: middle_name
+        description: "Middle name"
+      - name: last_name
+        description: "Composed family name"
+
+  - name: lookup_provider_name
+    description: "Maps provider uuid to provider display name"
+    columns:
+      - name: uuid
+        description: "The provider UUID"
+      - name: provider_name
+        description: "The resolved provider name"
+
+  - name: lookup_visit_type
+    description: "Maps visit_type_id to visit type name"
+    columns:
+      - name: source_key
+        description: "The visit_type_id"
+      - name: target_value
+        description: "The visit type name"

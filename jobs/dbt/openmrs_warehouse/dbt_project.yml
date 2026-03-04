@@ -1,0 +1,35 @@
+name: 'openmrs_warehouse'
+version: '1.0.0'
+config-version: 2
+
+profile: 'openmrs_warehouse'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # The key prefix prepended to IDs in the warehouse (e.g. site identifier)
+  warehouse_key_prefix: ""
+
+models:
+  openmrs_warehouse:
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ["staging"]
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+      +tags: ["reference"]
+    marts:
+      +materialized: table
+      +tags: ["marts"]
